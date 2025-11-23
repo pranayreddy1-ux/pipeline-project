@@ -1,0 +1,38 @@
+pipeline {
+
+     agent any
+
+      stages {
+          
+          stage('checkout code') {
+                   steps {
+                        git branch :'main',
+                        url :'git@github.com:pranayreddy1-ux/Maven-project.git'
+                        }
+                   }
+
+         stage('Build maven project') {
+                 steps {
+                        sh "mvn clean package -Dskiptests"
+                      }
+
+                }
+
+         stage ('run unit test') {
+
+                   steps {
+                         sh "mvn test"
+                       }
+                   }
+         post  {
+             success{
+                  echo 'pipeline completed successfull'
+                }
+             failure {
+                  echo 'pipeline failed'
+               }
+             always {
+                  cleanws()
+                  }
+          }
+
